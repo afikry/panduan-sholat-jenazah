@@ -1,0 +1,18 @@
+# Panduan sholat jenazah
+
+Panduan interaktif tata cara sholat jenazah, langkah demi langkah dari niat, empat takbir, sampai salam, dengan bacaan pendek dalam tulisan Arab, latin, dan artinya.
+
+## Fitur
+
+- Pilihan jenazah laki-laki atau perempuan: akhiran doa (*-hu* / *-hā*) dan denah posisi imam ikut berubah.
+- Pilihan peran imam atau makmum untuk lafaz niat.
+- Tampilkan atau sembunyikan latin dan arti, serta mode hafalan.
+- Ringkasan rukun, perbedaan dengan sholat biasa, dan cara menyusul bagi makmum masbuk.
+
+## Cara membuka
+
+Satu berkas HTML tanpa build. Buka `index.html` langsung di peramban.
+
+## Catatan
+
+Tata cara dan bacaan mengikuti praktik mazhab Syafi'i yang umum di Indonesia, dengan bacaan terpendek yang sah. Untuk perbedaan pendapat atau bacaan yang lebih panjang, tanyakan kepada ustaz setempat.
