@@ -7,6 +7,7 @@ Panduan interaktif tata cara sholat jenazah, langkah demi langkah dari niat, emp
 - Figur beranimasi yang memperagakan gerakan: angkat tangan saat takbir, sedekap, dan menoleh saat salam.
 - Mode praktik otomatis dengan pengatur waktu tiap langkah (tombol putar/jeda, tombol panah, atau spasi).
 - Kuis hafalan tujuh soal dengan umpan balik langsung.
+- Dalil hadis (teks Arab, terjemahan, dan nomor riwayat) di setiap langkah dan di ringkasan, dengan catatan jika suatu bacaan bersandar pada pendapat ulama.
 - Pilihan jenazah laki-laki atau perempuan: akhiran doa (*-hu* / *-hā*) dan denah posisi imam ikut berubah.
 - Pilihan peran imam atau makmum untuk lafaz niat.
 - Tampilkan atau sembunyikan latin dan arti, serta mode hafalan.
