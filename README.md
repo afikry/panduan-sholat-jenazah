@@ -20,3 +20,7 @@ Satu berkas HTML tanpa build. Buka `index.html` langsung di peramban.
 ## Catatan
 
 Tata cara dan bacaan mengikuti praktik mazhab Syafi'i yang umum di Indonesia, dengan bacaan terpendek yang sah. Untuk perbedaan pendapat atau bacaan yang lebih panjang, tanyakan kepada ustaz setempat.
+
+## Pratinjau pose Canva
+
+`pratinjau/pose-canva.html` adalah pratinjau peraga gerakan dari ilustrasi Canva (berdiri, takbir, sedekap). Gambarnya masih versi kecil beresolusi rendah, dan pose salam menyusul. Aplikasi utama tetap `index.html`.
