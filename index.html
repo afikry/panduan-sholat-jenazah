@@ -2,13 +2,18 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3b3a">
 <title>Panduan sholat jenazah</title>
 <meta name="claude:search" content="Aplikasi panduan sholat jenazah dengan ilustrasi peraga beranimasi yang memperagakan gerakan takbir, sedekap, dan salam, disertai bacaan pendek dalam tulisan Arab, latin, dan artinya, serta dalil hadis untuk setiap bacaan. Pengguna memilih jenazah laki-laki atau perempuan serta imam atau makmum, bisa menjalankan mode praktik otomatis dengan pengatur waktu, melihat denah shaf, dan menguji hafalan lewat kuis. Mirip aplikasi tuntunan shalat atau buku saku ibadah.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sholat Jenazah">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1514);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#55625f,#9fb1ad);
@@ -20,7 +25,7 @@
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,52px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{line-height:1.08;margin:0}
 h1{font-size:clamp(22px,3vw,28px);font-weight:800}
@@ -33,7 +38,7 @@ button:focus-visible,a:focus-visible,label:focus-within,[tabindex]:focus-visible
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* app bar */
-.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#f2f7f6;padding:10px max(4vw,16px) 0;box-shadow:0 2px 14px #0003}
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#f2f7f6;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 0 max(4vw,16px,env(safe-area-inset-left));box-shadow:0 2px 14px #0003}
 .bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .bar h1{margin-right:auto;display:flex;align-items:center;gap:10px}
 .seg{display:inline-flex;background:#0a2b2a;border-radius:12px;padding:4px;gap:4px}
@@ -96,7 +101,7 @@ button:focus-visible,a:focus-visible,label:focus-within,[tabindex]:focus-visible
 .btns #play{background:var(--hi);border-color:var(--hi);color:var(--hiink);flex:1;max-width:280px}
 .btns button:disabled{opacity:.4;cursor:default}
 .btns svg{width:20px;height:20px;fill:currentColor}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;width:max-content;background:var(--sand);color:var(--sandink);padding:14px 20px;border-radius:14px;font-weight:700;box-shadow:0 8px 30px #0004;transition:transform .4s cubic-bezier(.3,1.4,.5,1),visibility .4s;z-index:9;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));visibility:hidden;width:max-content;background:var(--sand);color:var(--sandink);padding:14px 20px;border-radius:14px;font-weight:700;box-shadow:0 8px 30px #0004;transition:transform .4s cubic-bezier(.3,1.4,.5,1),visibility .4s;z-index:9;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 
 /* map */
@@ -154,6 +159,14 @@ footer{font-size:14px;color:var(--mute)}
  .replay{bottom:10px;right:10px}
  .segs button{font-size:0;gap:0}
 }
+.install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;display:flex;gap:12px;align-items:flex-start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 8px 12px 12px;box-shadow:0 10px 30px #0004;max-width:520px;margin:0 auto}
+.install[hidden]{display:none}
+.install img{border-radius:10px;flex:none}
+.install p{margin:0;font-size:14px;line-height:1.45}.install p>b:first-child{display:block;font-size:15px;margin-bottom:2px}.install .in{display:inline}
+.install svg{vertical-align:-3px;color:var(--hi)}
+.install button{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--mute);font-size:26px;line-height:1;border-radius:10px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--deep);z-index:6}
 </style>
 </head>
 <body>
@@ -296,6 +309,11 @@ footer{font-size:14px;color:var(--mute)}
 </footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<aside class="install" id="install" hidden>
+  <img src="icons/icon-180.png" alt="" width="44" height="44">
+  <p><b>Pasang di iPhone</b>Ketuk tombol Bagikan <svg viewBox="0 0 24 24" width="16" height="16" aria-label="Bagikan" role="img"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> di Safari (atau ••• lalu Bagikan), pilih <b class="in">Tambah ke Layar Utama</b>, lalu buka aplikasinya sekali selagi ada internet. Sesudah itu bisa dipakai tanpa internet.</p>
+  <button id="install-x" aria-label="Tutup petunjuk pemasangan">&times;</button>
+</aside>
 
 <script>
 {
@@ -516,7 +534,7 @@ for(const a of links)so.observe(document.querySelector(a.hash));
 
 // on phones only the nav row of the header stays pinned; anchors land below it
 const bar=document.querySelector('.bar');
-function fitBar(){const off=innerWidth<=820?bar.querySelector('.links').offsetTop:0;bar.style.top=-off+'px';document.documentElement.style.scrollPaddingTop=(bar.offsetHeight-off+8)+'px'}
+function fitBar(){const safe=parseFloat(getComputedStyle(bar).paddingTop)-10;const off=innerWidth<=820?bar.querySelector('.links').offsetTop-safe:0;bar.style.top=-off+'px';document.documentElement.style.scrollPaddingTop=(bar.offsetHeight-off+8)+'px'}
 new ResizeObserver(fitBar).observe(bar);
 function snap(){window.claude?.hot?.snapshot?.(()=>({...S}))}
 function save(){try{localStorage.setItem('jenazah-pref',JSON.stringify({g:S.g,r:S.r,lat:S.lat,art:S.art,hafal:S.hafal}))}catch(e){}}
@@ -529,6 +547,19 @@ function start(d){
 }
 const h=window.claude?.hot;
 h?.ready?h.ready(start):start(h?.data??{});
+
+/* ---------- installable app ---------- */
+// Offline cache. Skipped quietly where service workers aren't allowed (e.g. inside an embedded preview).
+if('serviceWorker' in navigator&&isSecureContext){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+// iPhone/iPad Safari has no install prompt, so explain Add to Home Screen once.
+(()=>{let top=true;try{top=window.top===window}catch(e){top=false}
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  let seen=false;try{seen=localStorage.getItem('jenazah-install')==='1'}catch(e){}
+  if(!ios||standalone||!top||seen)return;
+  $('install').hidden=false;
+  $('install-x').addEventListener('click',()=>{$('install').hidden=true;try{localStorage.setItem('jenazah-install','1')}catch(e){}});
+})();
 }
 </script>
 </body>
