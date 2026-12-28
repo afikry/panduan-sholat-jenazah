@@ -1,0 +1,42 @@
+name: iOS build
+
+on:
+  push:
+    paths: ['ios/**', 'index.html', 'fonts/**', 'pose/**', 'icons/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build for the iOS Simulator
+        run: |
+          xcodebuild -project ios/PanduanJenazah.xcodeproj -scheme PanduanJenazah \
+            -sdk iphonesimulator -configuration Debug -derivedDataPath build \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          APP=build/Build/Products/Debug-iphonesimulator/PanduanJenazah.app
+          test -f "$APP/web/index.html" && test -f "$APP/web/pose/takbir.png" && test -d "$APP/web/fonts"
+          echo "Bundle OK"; ls "$APP"
+
+      - name: Run in a simulator and take screenshots
+        run: |
+          APP=build/Build/Products/Debug-iphonesimulator/PanduanJenazah.app
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.afikry.panduansholatjenazah
+          sleep 8
+          mkdir -p shots && xcrun simctl io "$UDID" screenshot shots/launch.png
+          xcrun simctl io "$UDID" screenshot shots/home-check.png >/dev/null 2>&1 || true
+
+      - name: Save screenshots to the ci-shots branch
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          cp -r shots /tmp/shots
+          git checkout --orphan ci-shots && git rm -rfq . && cp /tmp/shots/*.png .
+          git add *.png && git commit -qm "Simulator screenshots for ${GITHUB_SHA::7}" && git push -fq origin ci-shots

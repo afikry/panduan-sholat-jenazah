@@ -556,7 +556,7 @@ if('serviceWorker' in navigator&&isSecureContext){try{navigator.serviceWorker.re
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   let seen=false;try{seen=localStorage.getItem('jenazah-install')==='1'}catch(e){}
-  if(!ios||standalone||!top||seen)return;
+  if(!ios||standalone||!top||seen||window.__nativeApp)return;
   $('install').hidden=false;
   $('install-x').addEventListener('click',()=>{$('install').hidden=true;try{localStorage.setItem('jenazah-install','1')}catch(e){}});
 })();
