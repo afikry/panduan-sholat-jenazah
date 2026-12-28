@@ -1,6 +1,6 @@
 // Service worker: keeps the whole guide available offline.
 // Bump VERSION whenever any cached file changes so phones pick up the new copy.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'jenazah-' + VERSION;
 const FILES = [
   './',

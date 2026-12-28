@@ -16,302 +16,343 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1514);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#55625f,#9fb1ad);
+--bg:light-dark(#f2f2f7,#000000);--card:light-dark(#ffffff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);
+--ink:light-dark(#000000,#ffffff);--mute:light-dark(#5f5f66,#a1a1a8);--sep:light-dark(#c6c6c8,#38383a);
 --deep:#0f3b3a;--deep2:#164d4b;--sand:#e0b85a;--sandink:#3d2c05;--ok:#1a7a50;--no:#c2412d;
---card:light-dark(#f3f6f5,#12201f);--line:light-dark(#d8e0de,#24403e);--chip:light-dark(#ffffff,#0f1c1b);
---hi:light-dark(#0f3b3a,#e0b85a);--hiink:light-dark(#ffffff,#3d2c05)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--hi:light-dark(#0f3b3a,#e0b85a);--hiink:light-dark(#ffffff,#3d2c05);
+--bar:light-dark(rgba(249,249,249,.92),rgba(22,22,22,.92));
+--tabh:calc(56px + env(safe-area-inset-bottom));
+--sl:max(16px,env(safe-area-inset-left));--sr:max(16px,env(safe-area-inset-right));
+--focus:light-dark(#0f3b3a,#e0b85a)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,52px);padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{line-height:1.08;margin:0}
-h1{font-size:clamp(22px,3vw,28px);font-weight:800}
-h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
-h3{font-size:19px;font-weight:700}
-p{margin:0}
-button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:root{--focus:light-dark(#0f3b3a,#e0b85a)}.bar,.mapsec,.fig{--focus:#e0b85a}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(56px + env(safe-area-inset-top))}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--tabh) + 8px)}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
+a{color:var(--hi)}
 button:focus-visible,a:focus-visible,label:focus-within,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.navbar,.hero,.fig,.mapcard{--focus:#e0b85a}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.screen[hidden]{display:none}
+.col{max-width:620px;margin:0 auto}
 
-/* app bar */
-.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#f2f7f6;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 0 max(4vw,16px,env(safe-area-inset-left));box-shadow:0 2px 14px #0003}
-.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.bar h1{margin-right:auto;display:flex;align-items:center;gap:10px}
-.seg{display:inline-flex;background:#0a2b2a;border-radius:12px;padding:4px;gap:4px}
-.seg button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#e6f1ef;font-weight:600;font-size:15px;transition:background .25s,color .25s}
-.seg button[aria-pressed=true]{background:var(--sand);color:var(--sandink)}
-.bar .links{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;margin-top:8px}
-.links a{flex:none;color:#cfe2df;text-decoration:none;padding:10px 14px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
-.links a.on{color:#fff;border-color:var(--sand)}
+/* top: compact nav bar + large title (iOS style) */
+.navbar{position:sticky;top:0;z-index:6;background:var(--deep);color:#fff;padding:env(safe-area-inset-top) var(--sr) 0 var(--sl);height:calc(44px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:center}
+.navbar .t{font-size:17px;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.navbar.small .t{opacity:1;transform:none}
+.navbar.small{box-shadow:0 .5px 0 #ffffff26}
+.hero{background:var(--deep);color:#fff;padding:2px var(--sr) 18px var(--sl)}
+.hero h1{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:.2px}
+.hero p{color:#cfe2df;font-size:15px;margin-top:4px}
 
-/* stage */
-.stage{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(14px,2.5vw,32px)}
-.fig{background:var(--deep);border-radius:22px;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.fig .cap{color:#cfe2df;font-size:14px;padding:0 16px 14px;min-height:3.2em}
-.bubble{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px) scale(.9);opacity:0;background:var(--sand);color:var(--sandink);font-weight:800;padding:8px 16px;border-radius:999px;white-space:nowrap;transition:opacity .25s,transform .25s;pointer-events:none}
-.bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
-.replay{position:absolute;right:10px;bottom:56px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:#ffffff1f;color:#fff;font-weight:600;font-size:14px}
-.pose{position:relative;aspect-ratio:3/4;width:100%;max-height:420px;margin:0 auto}
-.pose img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .4s ease,transform .5s ease}
-.pose img.on{opacity:1;transform:none}
-.turn{position:absolute;top:40%;font-size:40px;font-weight:800;color:var(--sand);opacity:0;transition:opacity .3s,transform .5s;pointer-events:none;text-shadow:0 2px 8px #0008}
-#tr{left:6%;transform:translateX(12px)}#tl{right:6%;transform:translateX(-12px)}
-.t-r #tr,.t-l #tl{opacity:1;transform:none}
+/* grouped sections */
+.sec{padding:0 var(--sr) 0 var(--sl);margin-top:22px}
+.sec>h2,.sec .hd{font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:.3px;color:var(--mute);margin:0 0 7px 16px}
+.sec .ft{font-size:13px;color:var(--mute);margin:7px 16px 0;line-height:1.4}
+.group{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.row .lbl{flex:1}
 
-.read{border:1.5px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.big{font-size:44px;font-weight:800;line-height:1;color:var(--hi);min-width:1.4em}
-.dots{display:flex;gap:6px;margin-top:6px}
-.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--mute);transition:background .3s,border-color .3s,transform .3s}
-.dots i.on{background:var(--sand);border-color:var(--hi);color:var(--sandink)}
-.dots i{border-color:var(--mute)}
-.dots i.now{transform:scale(1.25)}
-.do{font-size:15px;color:var(--mute);margin-bottom:12px}
-.do b{color:var(--ink)}
-.body{animation:rise .45s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right;font-size:clamp(24px,3.4vw,32px);line-height:2.1}
-.lat{margin-top:10px;font-style:italic;font-size:17px}
-.art{margin-top:8px;color:var(--mute)}
-.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card);font-size:15px}
-.txt{position:relative}
-.hide .txt>*{filter:blur(9px);user-select:none;transition:filter .3s}
-.hide #dalil,.hide #note{display:none}
-.peek{display:none;position:absolute;inset:0;margin:auto;width:max-content;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--sand);color:var(--sandink);font-weight:800;z-index:1;filter:none!important}
-.hide .peek{display:block}
-.opts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:auto;padding-top:14px}
-.opts label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;border-radius:8px;font-size:15px}
-.opts input{width:20px;height:20px;accent-color:var(--hi)}
+/* iOS segmented control */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:light-dark(#7676801f,#7676803d);border-radius:9px;padding:2px;gap:2px;width:100%}
+.seg button{min-height:34px;border:0;border-radius:7px;background:transparent;font-size:14px;font-weight:500;transition:background .2s,box-shadow .2s}
+.seg button[aria-pressed=true]{background:light-dark(#ffffff,#636366);box-shadow:0 3px 8px #0000001f,0 3px 1px #0000000a;font-weight:600}
+.hero .seg{background:#ffffff1f}.hero .seg button{color:#fff}
+.hero .seg button[aria-pressed=true]{background:var(--sand);color:var(--sandink)}
+.hero .segs2{display:grid;gap:8px;margin-top:14px}
 
-/* control bar */
-.ctrl{margin-top:16px;background:var(--card);border-radius:18px;padding:12px;display:grid;gap:12px}
-.segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.segs button{border:0;background:none;padding:0;color:var(--mute);font-size:13px;font-weight:600;text-align:left;min-height:44px;display:flex;flex-direction:column;gap:6px;justify-content:center}
-.segs span.tr{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;box-shadow:inset 0 0 0 1px var(--mute)}
-.segs button[aria-current=step] .tr{height:10px;outline:2px solid var(--hi);outline-offset:2px}
+/* iOS switch */
+.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:light-dark(#e9e9ea,#39393d);position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px #00000026,0 3px 1px #0000000f;transition:transform .2s}
+.sw:checked{background:#34c759}.sw:checked::after{transform:translateX(20px)}
+label.row{cursor:pointer}
+
+/* step pager */
+.pager{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--card);border-radius:12px;padding:8px}
+.segs button{border:0;background:none;padding:4px 0;color:var(--mute);font-size:11px;font-weight:600;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:8px}
+.segs button[aria-current=step]{color:var(--hi);background:var(--card2)}
+.segs span.tr{display:block;width:100%;height:4px;border-radius:2px;background:var(--sep);overflow:hidden}
 .segs span.fl{display:block;height:100%;width:0;background:var(--hi)}
 .segs button.done .fl{width:100%}
-.segs button[aria-current=step]{color:var(--ink)}
-.btns{display:flex;gap:10px;align-items:center;justify-content:center}
-.btns button{min-height:52px;min-width:52px;padding:0 18px;border-radius:14px;font-weight:700;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);display:inline-flex;align-items:center;gap:8px;justify-content:center}
-.btns #play{background:var(--hi);border-color:var(--hi);color:var(--hiink);flex:1;max-width:280px}
-.btns button:disabled{opacity:.4;cursor:default}
-.btns svg{width:20px;height:20px;fill:currentColor}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));visibility:hidden;width:max-content;background:var(--sand);color:var(--sandink);padding:14px 20px;border-radius:14px;font-weight:700;box-shadow:0 8px 30px #0004;transition:transform .4s cubic-bezier(.3,1.4,.5,1),visibility .4s;z-index:9;max-width:calc(100% - 32px)}
-.toast.on{transform:translate(-50%,0);visibility:visible}
+
+/* figure */
+.fig{margin:0;background:var(--deep);border-radius:16px;position:relative;overflow:hidden;display:grid;grid-template-columns:42% 1fr;align-items:center;touch-action:pan-y}
+.pose{position:relative;aspect-ratio:3/4;width:100%}
+.pose img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .4s ease,transform .5s ease}
+.pose img.on{opacity:1;transform:none}
+.turn{position:absolute;top:40%;font-size:34px;font-weight:800;color:var(--sand);opacity:0;transition:opacity .3s,transform .5s;pointer-events:none;text-shadow:0 2px 8px #0008}
+#tr{left:4%;transform:translateX(12px)}#tl{right:4%;transform:translateX(-12px)}
+.t-r #tr,.t-l #tl{opacity:1;transform:none}
+.fig .side{padding:14px 14px 14px 4px;display:flex;flex-direction:column;gap:12px;align-self:stretch;justify-content:center}
+.fig .cap{color:#e6f1ef;font-size:15px;line-height:1.4}
+.bubble{position:absolute;left:21%;top:10px;transform:translate(-50%,-8px) scale(.9);opacity:0;background:var(--sand);color:var(--sandink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:opacity .25s,transform .25s;pointer-events:none;z-index:1}
+.bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.replay{align-self:flex-start;min-height:36px;padding:0 14px;border-radius:18px;border:0;background:#ffffff26;color:#fff;font-weight:600;font-size:15px}
+
+/* reading card */
+.read{background:var(--card);border-radius:16px;padding:16px;margin-top:12px;touch-action:pan-y}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.big{font-size:34px;font-weight:700;line-height:1;color:var(--hi);min-width:1.2em}
+.read h3{font-size:17px;font-weight:600;line-height:1.25}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dots i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:var(--mute);transition:background .3s,border-color .3s,transform .3s}
+.dots i.on{background:var(--sand);border-color:var(--hi);color:var(--sandink)}
+.dots i.now{transform:scale(1.2)}
+.do{font-size:15px;color:var(--mute);margin-bottom:12px}.do b{color:var(--ink)}
+.body{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ar{font-family:Amiri,"Geeza Pro","Traditional Arabic",serif;direction:rtl;text-align:right;font-size:28px;line-height:2}
+.lat{margin-top:8px;font-style:italic;font-size:16px}
+.art{margin-top:6px;color:var(--mute);font-size:16px}
+.note{margin-top:14px;padding:12px;border-radius:10px;background:var(--card2);font-size:15px}
+.txt{position:relative}
+.hide .txt>*{filter:blur(9px);user-select:none;-webkit-user-select:none;transition:filter .3s}
+.hide #dalil,.hide #note{display:none}
+.peek{display:none;position:absolute;inset:0;margin:auto;width:max-content;height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--sand);color:var(--sandink);font-weight:700;z-index:1;filter:none!important}
+.hide .peek{display:block}
+.dalil{margin-top:14px;border-left:3px solid var(--sand);padding:2px 0 2px 12px}
+.dalil h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.dl{margin-top:10px}
+.dl .da{font-family:Amiri,"Geeza Pro",serif;direction:rtl;text-align:right;font-size:21px;line-height:1.9}
+.dl p{font-size:15px}
+.dl a,.dlist a{font-weight:600;font-size:14px}
+.dk{margin-top:10px;font-size:13px;color:var(--mute);line-height:1.4}
+
+/* floating player above the tab bar */
+.ctrl{position:sticky;bottom:calc(var(--tabh) + 10px);z-index:4;margin:16px var(--sr) 0 var(--sl);display:flex;gap:8px;padding:8px;border-radius:22px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 6px 24px #0000002e,0 0 0 .5px var(--sep)}
+.ctrl button{min-height:48px;min-width:48px;border-radius:16px;border:0;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+.ctrl #play{flex:1;background:var(--hi);color:var(--hiink)}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl svg{width:20px;height:20px;fill:currentColor}
+@media(min-width:660px){.ctrl{max-width:588px;margin-left:auto;margin-right:auto}}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:7;height:var(--tabh);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-columns:repeat(4,1fr);background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -.5px 0 var(--sep)}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:500;color:light-dark(#8a8a8e,#8d8d93);padding-top:4px}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=page]{color:var(--hi)}
+.tabbar button[aria-current=page] svg{fill:currentColor;fill-opacity:.15}
 
 /* map */
-.mapsec{background:var(--deep);color:#f2f7f6}
-.mapsec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,44px);align-items:center}
-.mapsec p{color:#cfe2df;margin-top:12px}
+.mapcard{background:var(--deep);color:#f2f7f6;border-radius:16px;padding:14px}
 .map svg{display:block;width:100%;height:auto}
+.mapcard .seg{margin-top:12px;background:#ffffff1f}.mapcard .seg button{color:#fff}
+.mapcard .seg button[aria-pressed=true]{background:var(--sand);color:var(--sandink)}
+#mapnote{margin-top:12px;font-size:15px;color:#e6f1ef}
 .who{transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
 .mk{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d)*40ms);transform-box:fill-box;transform-origin:center}
 @keyframes pop{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
-.mapsec .seg{margin-top:16px}
+.plain{background:var(--card);border-radius:12px;padding:14px 16px;font-size:15px}
+.plain+.plain{margin-top:10px}
 
 /* quiz */
-.quiz{max-width:760px}
-.qcard{margin-top:18px;border:1.5px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
-.qhead{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:10px}
-.qbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
-.qbar i{display:block;height:100%;background:var(--sand);transition:width .4s}
-.qq{font-size:20px;font-weight:700;line-height:1.3}
-.qo{display:grid;gap:10px;margin-top:16px}
-.qo button{min-height:52px;text-align:left;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;transition:border-color .2s,background .2s}
-.qo button:hover:not(:disabled){border-color:var(--hi)}
-.qo button.ok{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop .4s}
-.qo button.no{background:var(--no);border-color:var(--no);color:#fff;animation:shake .4s}
+.qcard{background:var(--card);border-radius:16px;padding:16px}
+.qhead{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:8px}
+.qbar{height:4px;border-radius:2px;background:var(--sep);overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;background:var(--hi);transition:width .4s}
+.qq{font-size:20px;font-weight:600;line-height:1.3}
+.qo{display:grid;gap:8px;margin-top:14px}
+.qo button{min-height:50px;text-align:left;padding:10px 14px;border-radius:12px;border:0;background:var(--card2);font-weight:500;transition:background .2s}
+.qo button.ok{background:var(--ok);color:#fff;animation:pop .4s}
+.qo button.no{background:var(--no);color:#fff;animation:shake .4s}
 .qo button:disabled{cursor:default}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.qx{margin-top:14px;font-size:15px;color:var(--mute);min-height:1.5em}
-.qn{margin-top:14px;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--hi);color:var(--hiink);font-weight:700}
-.score{font-size:64px;font-weight:800;line-height:1;color:var(--hi);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.qx{margin-top:12px;font-size:15px;color:var(--mute);min-height:1.4em}
+.qn{margin-top:12px;width:100%;min-height:50px;border-radius:12px;border:0;background:var(--hi);color:var(--hiink);font-weight:600}
+.score{font-size:64px;font-weight:700;line-height:1;color:var(--hi);animation:pop .6s cubic-bezier(.3,1.6,.5,1);margin:8px 0}
 
 /* summary */
-.sum{background:var(--card)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(16px,2.5vw,28px);margin-top:22px}
-.grid ol,.grid ul{margin:10px 0 0;padding-left:1.2em}
-.grid li{margin-bottom:6px}
-footer{font-size:14px;color:var(--mute)}
-.dalil{margin-top:14px;border-left:4px solid var(--sand);padding:4px 0 4px 14px}
-.dalil h4{margin:0 0 6px;font-size:15px}
-.dl{margin-top:10px}
-.dl .da{font-family:Amiri,serif;direction:rtl;text-align:right;font-size:22px;line-height:1.9}
-.dl p{font-size:15px}
-.dl a,.dlist a{color:var(--hi);font-weight:600;font-size:14px}
-.dk{margin-top:10px;font-size:14px;color:var(--mute)}
-.dlist{display:grid;gap:12px;margin-top:22px}
-.dlist div{background:var(--bg);border-radius:14px;padding:14px 16px}
-.dlist b{display:block;margin-bottom:4px}
+ol.group,ul.group{margin:0;padding:0;list-style:none}
+.group li.row{font-size:16px}
+.num{width:26px;height:26px;border-radius:50%;background:var(--hi);color:var(--hiink);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--sand);flex:none;margin:0 9px}
+.dlist{display:grid;gap:10px}
+.dlist div{background:var(--card);border-radius:12px;padding:12px 16px}
+.dlist b{display:block;margin-bottom:2px;font-weight:600}
 .dlist p{font-size:15px}
-.mapsec .src{font-size:14px;color:#a9cbc6}.mapsec .src a{color:var(--sand)}
 
-@media(max-width:820px){
- .stage,.mapsec .wrap{grid-template-columns:minmax(0,1fr)}
- .fig{flex-direction:row;align-items:center}
- .fig .pose{width:44%;flex:none}
- .fig .cap{padding:16px 12px 16px 0;align-self:center}
- .replay{bottom:10px;right:10px}
- .segs button{font-size:0;gap:0}
-}
-.install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;display:flex;gap:12px;align-items:flex-start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 8px 12px 12px;box-shadow:0 10px 30px #0004;max-width:520px;margin:0 auto}
+/* toast + install hint sit above the tab bar */
+.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 80px);transform:translate(-50%,20px);opacity:0;visibility:hidden;width:max-content;max-width:calc(100% - 32px);background:var(--sand);color:var(--sandink);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;box-shadow:0 8px 30px #0004;transition:transform .35s,opacity .35s,visibility .35s;z-index:9}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.install{position:fixed;left:12px;right:12px;bottom:calc(var(--tabh) + 10px);z-index:8;display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px 6px 12px 12px;box-shadow:0 10px 30px #0004,0 0 0 .5px var(--sep);max-width:520px;margin:0 auto}
 .install[hidden]{display:none}
 .install img{border-radius:10px;flex:none}
-.install p{margin:0;font-size:14px;line-height:1.45}.install p>b:first-child{display:block;font-size:15px;margin-bottom:2px}.install .in{display:inline}
+.install p{font-size:14px;line-height:1.4}.install p>b:first-child{display:block;font-size:15px;margin-bottom:2px}
 .install svg{vertical-align:-3px;color:var(--hi)}
-.install button{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--mute);font-size:26px;line-height:1;border-radius:10px}
-body{padding-bottom:env(safe-area-inset-bottom)}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--deep);z-index:6}
+.install button{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--mute);font-size:26px;line-height:1}
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <div class="wrap">
-    <h1>Sholat jenazah</h1>
-    <div class="seg" role="group" aria-label="Jenazah">
-      <button id="g-l" data-g="l" aria-pressed="true">Laki-laki</button>
-      <button id="g-p" data-g="p" aria-pressed="false">Perempuan</button>
-    </div>
-    <div class="seg" role="group" aria-label="Saya sebagai">
-      <button id="r-m" data-r="m" aria-pressed="true">Makmum</button>
-      <button id="r-i" data-r="i" aria-pressed="false">Imam</button>
-    </div>
-  </div>
-  <nav class="wrap links" aria-label="Bagian">
-    <a href="#langkah" class="on">Langkah</a><a href="#denah">Denah</a><a href="#kuis">Kuis</a><a href="#ringkas">Ringkasan</a>
-  </nav>
-</header>
-
 <main>
-<section class="band" id="langkah">
-  <div class="wrap">
-    <div class="stage">
-      <figure class="fig" style="margin:0">
-        <div class="bubble" id="bubble">Allāhu akbar</div>
-        <div class="pose" id="person" role="img" aria-label="Peraga gerakan sholat jenazah">
-          <img id="i-down" class="on" src="pose/berdiri.png" alt="">
-          <img id="i-up" src="pose/takbir.png" alt="">
-          <img id="i-sed" src="pose/sedekap.png" alt="">
-          <span class="turn" id="tr" aria-hidden="true">&#8592;</span><span class="turn" id="tl" aria-hidden="true">&#8594;</span>
-        </div>
-        <p class="cap" id="cap"></p>
-        <button class="replay" id="replay" aria-label="Ulangi gerakan">Ulangi gerakan</button>
-      </figure>
-
-      <article class="read" id="read">
-        <div class="top">
-          <div class="big" id="num">Niat</div>
-          <div><h3 id="ttl"></h3><div class="dots" id="dots" role="img" aria-label="Jumlah takbir"></div></div>
-        </div>
-        <p class="sr-only" id="stat" role="status"></p>
-        <div class="body" id="body">
-          <p class="do" id="do"></p>
-          <div class="txt">
-            <button class="peek" id="peek">Lihat bacaan</button>
-            <div class="ar" id="ar" lang="ar" dir="rtl"></div>
-            <p class="lat" id="lat"></p>
-            <p class="art" id="art"></p>
-          </div>
-          <p class="note" id="note"></p>
-          <div class="dalil" id="dalil"></div>
-        </div>
-        <div class="opts">
-          <label><input type="checkbox" id="o-lat" checked> Latin</label>
-          <label><input type="checkbox" id="o-art" checked> Arti</label>
-          <label><input type="checkbox" id="o-hafal"> Mode hafalan</label>
-        </div>
-      </article>
-    </div>
-
-    <div class="ctrl">
-      <div class="segs" id="segs"></div>
-      <div class="btns">
-        <button id="prev" aria-label="Langkah sebelumnya"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
-        <button id="play"><svg viewBox="0 0 24 24" id="pic"><path d="M8 5v14l11-7z"/></svg><span id="pl">Mulai praktik</span></button>
-        <button id="next" aria-label="Langkah berikutnya"><svg viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
+<section class="screen" id="langkah" aria-labelledby="h-langkah">
+  <div class="navbar"><span class="t" aria-hidden="true">Sholat Jenazah</span></div>
+  <header class="hero"><div class="col">
+    <h1 id="h-langkah">Sholat Jenazah</h1>
+    <p>Panduan langkah demi langkah dengan bacaan pendek</p>
+    <div class="segs2">
+      <div class="seg" role="group" aria-label="Jenazah">
+        <button id="g-l" data-g="l" aria-pressed="true">Laki-laki</button>
+        <button id="g-p" data-g="p" aria-pressed="false">Perempuan</button>
+      </div>
+      <div class="seg" role="group" aria-label="Saya sebagai">
+        <button id="r-m" data-r="m" aria-pressed="true">Makmum</button>
+        <button id="r-i" data-r="i" aria-pressed="false">Imam</button>
       </div>
     </div>
+  </div></header>
+
+  <div class="sec col" style="margin-top:14px">
+    <nav class="pager segs" id="segs" aria-label="Langkah"></nav>
+  </div>
+
+  <div class="sec col" style="margin-top:12px" id="stage">
+    <figure class="fig">
+      <div class="bubble" id="bubble">Allāhu akbar</div>
+      <div class="pose" id="person" role="img" aria-label="Peraga gerakan sholat jenazah">
+        <img id="i-down" class="on" src="pose/berdiri.png" alt="">
+        <img id="i-up" src="pose/takbir.png" alt="">
+        <img id="i-sed" src="pose/sedekap.png" alt="">
+        <span class="turn" id="tr" aria-hidden="true">&#8592;</span><span class="turn" id="tl" aria-hidden="true">&#8594;</span>
+      </div>
+      <div class="side">
+        <p class="cap" id="cap"></p>
+        <button class="replay" id="replay">Ulangi gerakan</button>
+      </div>
+    </figure>
+
+    <article class="read" id="read">
+      <div class="top">
+        <div class="big" id="num">Niat</div>
+        <div><h3 id="ttl"></h3><div class="dots" id="dots" role="img" aria-label="Jumlah takbir"></div></div>
+      </div>
+      <p class="sr-only" id="stat" role="status"></p>
+      <div class="body" id="body">
+        <p class="do" id="do"></p>
+        <div class="txt">
+          <button class="peek" id="peek">Lihat bacaan</button>
+          <div class="ar" id="ar" lang="ar" dir="rtl"></div>
+          <p class="lat" id="lat"></p>
+          <p class="art" id="art"></p>
+        </div>
+        <p class="note" id="note"></p>
+        <div class="dalil" id="dalil"></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="ctrl">
+    <button id="prev" aria-label="Langkah sebelumnya"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+    <button id="play"><svg viewBox="0 0 24 24" id="pic"><path d="M8 5v14l11-7z"/></svg><span id="pl">Mulai praktik</span></button>
+    <button id="next" aria-label="Langkah berikutnya"><svg viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
+  </div>
+
+  <div class="sec col">
+    <h2>Tampilan bacaan</h2>
+    <div class="group">
+      <label class="row"><span class="lbl">Latin</span><input class="sw" type="checkbox" id="o-lat" role="switch" checked></label>
+      <label class="row"><span class="lbl">Arti</span><input class="sw" type="checkbox" id="o-art" role="switch" checked></label>
+      <label class="row"><span class="lbl">Mode hafalan</span><input class="sw" type="checkbox" id="o-hafal" role="switch"></label>
+    </div>
+    <p class="ft">Geser kartu ke kiri atau kanan untuk pindah langkah. Mode hafalan menyembunyikan bacaan supaya Anda bisa menguji ingatan.</p>
   </div>
 </section>
 
-<section class="band mapsec" id="denah">
-  <div class="wrap">
-    <div>
-      <h2>Posisi imam berbeda untuk jenazah laki-laki dan perempuan</h2>
-      <p id="mapnote"></p>
+<section class="screen" id="denah" aria-labelledby="h-denah" hidden>
+  <div class="navbar"><span class="t" aria-hidden="true">Denah</span></div>
+  <header class="hero"><div class="col"><h1 id="h-denah">Denah</h1><p>Posisi imam berbeda untuk jenazah laki-laki dan perempuan</p></div></header>
+  <div class="sec col" style="margin-top:14px">
+    <div class="mapcard">
+      <div class="map">
+        <svg viewBox="0 0 520 330" role="img" aria-label="Denah dilihat dari atas: kiblat di atas, jenazah melintang, imam di belakangnya, tiga shaf makmum">
+          <defs><linearGradient id="kain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7e5"/></linearGradient></defs>
+          <rect x="0" y="0" width="520" height="38" rx="10" fill="#164d4b"/>
+          <path d="M250 9 l9 12 h-6 v8 h-6 v-8 h-6z" fill="#e0b85a"/>
+          <text x="272" y="26" fill="#e6f1ef" font-size="15" font-family="-apple-system, sans-serif" font-weight="600">Arah kiblat</text>
+          <ellipse cx="260" cy="126" rx="170" ry="10" fill="#071f1e" opacity=".55"/>
+          <rect x="92" y="78" width="336" height="48" rx="24" fill="url(#kain)"/>
+          <path d="M120 86 h270 M120 118 h270" stroke="#c9d6d3" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="402" cy="102" r="20" fill="#fff"/>
+          <path d="M150 78 v48 M330 78 v48 M240 78 v48" stroke="#b8c8c4" stroke-width="2"/>
+          <text x="402" y="62" fill="#e6f1ef" font-size="15" text-anchor="middle" font-family="-apple-system, sans-serif">kepala</text>
+          <text x="122" y="62" fill="#e6f1ef" font-size="15" text-anchor="middle" font-family="-apple-system, sans-serif">kaki</text>
+          <text id="mapj" x="250" y="62" fill="#a9cbc6" font-size="15" text-anchor="middle" font-family="-apple-system, sans-serif">jenazah laki-laki</text>
+          <g class="who" id="imam" style="transform:translateX(142px)">
+            <line x1="260" y1="134" x2="260" y2="160" stroke="#e0b85a" stroke-width="2" stroke-dasharray="3 4"/>
+            <circle cx="260" cy="182" r="20" fill="#e0b85a"/>
+            <circle cx="260" cy="176" r="8" fill="#3d2c05" opacity=".35"/>
+            <text x="260" y="222" fill="#e0b85a" font-size="16" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">Imam</text>
+          </g>
+          <g id="shaf" fill="#7fb3ad"></g>
+          <text x="30" y="258" fill="#a9cbc6" font-size="14" font-family="-apple-system, sans-serif">shaf 1</text>
+          <text x="30" y="290" fill="#a9cbc6" font-size="14" font-family="-apple-system, sans-serif">shaf 2</text>
+          <text x="30" y="322" fill="#a9cbc6" font-size="14" font-family="-apple-system, sans-serif">shaf 3</text>
+        </svg>
+      </div>
       <div class="seg" role="group" aria-label="Jenazah pada denah">
         <button data-g="l" aria-pressed="true">Laki-laki</button>
         <button data-g="p" aria-pressed="false">Perempuan</button>
       </div>
-      <p>Disunahkan membentuk minimal tiga shaf, walau jamaah sedikit.</p>
-      <p class="src">Dalil: Samurah bin Jundub sholat di belakang Nabi ﷺ atas perempuan yang wafat karena nifas, dan beliau berdiri di tengahnya (<a href="https://sunnah.com/bukhari:1332">HR. Al-Bukhari no. 1332</a>, Muslim no. 964). Anas bin Malik berdiri sejajar kepala jenazah laki-laki dan tengah jenazah perempuan, lalu menyebut begitulah Nabi ﷺ melakukannya (<a href="https://sunnah.com/abudawud:3194">HR. Abu Dawud no. 3194</a>).</p>
+      <p id="mapnote"></p>
     </div>
-    <div class="map">
-      <svg viewBox="0 0 520 330" role="img" aria-label="Denah dilihat dari atas: kiblat di atas, jenazah melintang, imam di belakangnya, tiga shaf makmum">
-        <defs><linearGradient id="kain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7e5"/></linearGradient></defs>
-        <rect x="0" y="0" width="520" height="38" rx="10" fill="#164d4b"/>
-        <path d="M250 9 l9 12 h-6 v8 h-6 v-8 h-6z" fill="#e0b85a"/>
-        <text x="272" y="26" fill="#e6f1ef" font-size="14" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">Arah kiblat</text>
-        <ellipse cx="260" cy="126" rx="170" ry="10" fill="#071f1e" opacity=".55"/>
-        <rect x="92" y="78" width="336" height="48" rx="24" fill="url(#kain)"/>
-        <path d="M120 86 h270 M120 118 h270" stroke="#c9d6d3" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="402" cy="102" r="20" fill="#fff"/>
-        <path d="M150 78 v48 M330 78 v48 M240 78 v48" stroke="#b8c8c4" stroke-width="2"/>
-        <text x="402" y="62" fill="#e6f1ef" font-size="13" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">kepala</text>
-        <text x="122" y="62" fill="#e6f1ef" font-size="13" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">kaki</text>
-        <text id="mapj" x="250" y="62" fill="#a9cbc6" font-size="13" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">jenazah laki-laki</text>
-        <g class="who" id="imam" style="transform:translateX(142px)">
-          <line x1="260" y1="134" x2="260" y2="160" stroke="#e0b85a" stroke-width="2" stroke-dasharray="3 4"/>
-          <circle cx="260" cy="182" r="20" fill="#e0b85a"/>
-          <circle cx="260" cy="176" r="8" fill="#3d2c05" opacity=".35"/>
-          <text x="260" y="222" fill="#e0b85a" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">Imam</text>
-        </g>
-        <g id="shaf" fill="#7fb3ad"></g>
-        <text x="30" y="258" fill="#a9cbc6" font-size="12" font-family="Plus Jakarta Sans, sans-serif">shaf 1</text>
-        <text x="30" y="290" fill="#a9cbc6" font-size="12" font-family="Plus Jakarta Sans, sans-serif">shaf 2</text>
-        <text x="30" y="322" fill="#a9cbc6" font-size="12" font-family="Plus Jakarta Sans, sans-serif">shaf 3</text>
-      </svg>
-    </div>
+  </div>
+  <div class="sec col">
+    <h2>Catatan</h2>
+    <p class="plain">Disunahkan membentuk minimal tiga shaf, walau jamaah sedikit.</p>
+    <p class="plain">Samurah bin Jundub sholat di belakang Nabi ﷺ atas perempuan yang wafat karena nifas, dan beliau berdiri di tengahnya (<a href="https://sunnah.com/bukhari:1332">HR. Al-Bukhari no. 1332</a>, Muslim no. 964). Anas bin Malik berdiri sejajar kepala jenazah laki-laki dan tengah jenazah perempuan, lalu menyebut begitulah Nabi ﷺ melakukannya (<a href="https://sunnah.com/abudawud:3194">HR. Abu Dawud no. 3194</a>).</p>
   </div>
 </section>
 
-<section class="band" id="kuis">
-  <div class="wrap quiz">
-    <h2>Uji hafalan Anda</h2>
-    <div class="qcard" id="qcard"></div>
-  </div>
+<section class="screen" id="kuis" aria-labelledby="h-kuis" hidden>
+  <div class="navbar"><span class="t" aria-hidden="true">Kuis</span></div>
+  <header class="hero"><div class="col"><h1 id="h-kuis">Kuis</h1><p>Uji hafalan urutan dan bacaan</p></div></header>
+  <div class="sec col" style="margin-top:14px"><div class="qcard" id="qcard"></div></div>
 </section>
 
-<section class="band sum" id="ringkas">
-  <div class="wrap">
-    <h2>Ringkasan untuk diingat</h2>
-    <div class="grid">
-      <div><h3>Rukun sholat jenazah</h3>
-        <ol><li>Niat</li><li>Berdiri bagi yang mampu</li><li>Empat kali takbir, termasuk takbiratul ihram</li><li>Membaca Al-Fatihah</li><li>Membaca shalawat atas Nabi</li><li>Mendoakan jenazah</li><li>Salam</li></ol></div>
-      <div><h3>Yang berbeda dari sholat biasa</h3>
-        <ul><li>Tidak ada rukuk, sujud, duduk, atau tasyahud.</li><li>Tidak ada azan dan iqamah.</li><li>Setiap takbir disunahkan mengangkat tangan, lalu bersedekap lagi.</li><li>Bacaan dibaca pelan (sir), termasuk Al-Fatihah.</li><li>Hukumnya fardu kifayah: gugur bagi yang lain jika sudah ada yang menyalatkan.</li></ul></div>
-      <div><h3>Kalau datang terlambat (masbuk)</h3>
-        <ul><li>Langsung takbir dan ikuti urutan bacaan Anda sendiri, mulai dari Al-Fatihah.</li><li>Setelah imam salam, tambahkan takbir yang tertinggal beserta bacaannya, lalu salam.</li></ul><p class="dk">Ketentuan masbuk ini adalah penjelasan ulama fikih, bukan teks hadis tertentu.</p></div>
-    </div>
-    <h3 style="margin-top:32px">Dalil setiap bacaan</h3>
+<section class="screen" id="ringkas" aria-labelledby="h-ringkas" hidden>
+  <div class="navbar"><span class="t" aria-hidden="true">Ringkasan</span></div>
+  <header class="hero"><div class="col"><h1 id="h-ringkas">Ringkasan</h1><p>Yang perlu diingat, beserta dalilnya</p></div></header>
+  <div class="sec col">
+    <h2>Rukun sholat jenazah</h2>
+    <ol class="group">
+      <li class="row"><span class="num">1</span>Niat</li><li class="row"><span class="num">2</span>Berdiri bagi yang mampu</li><li class="row"><span class="num">3</span>Empat kali takbir, termasuk takbiratul ihram</li><li class="row"><span class="num">4</span>Membaca Al-Fatihah</li><li class="row"><span class="num">5</span>Membaca shalawat atas Nabi</li><li class="row"><span class="num">6</span>Mendoakan jenazah</li><li class="row"><span class="num">7</span>Salam</li>
+    </ol>
+  </div>
+  <div class="sec col">
+    <h2>Berbeda dari sholat biasa</h2>
+    <ul class="group">
+      <li class="row"><span class="dot"></span>Tidak ada rukuk, sujud, duduk, atau tasyahud.</li><li class="row"><span class="dot"></span>Tidak ada azan dan iqamah.</li><li class="row"><span class="dot"></span>Setiap takbir disunahkan mengangkat tangan, lalu bersedekap lagi.</li><li class="row"><span class="dot"></span>Bacaan dibaca pelan (sir), termasuk Al-Fatihah.</li><li class="row"><span class="dot"></span>Hukumnya fardu kifayah: gugur bagi yang lain jika sudah ada yang menyalatkan.</li>
+    </ul>
+  </div>
+  <div class="sec col">
+    <h2>Kalau datang terlambat (masbuk)</h2>
+    <ul class="group">
+      <li class="row"><span class="dot"></span>Langsung takbir dan ikuti urutan bacaan Anda sendiri, mulai dari Al-Fatihah.</li><li class="row"><span class="dot"></span>Setelah imam salam, tambahkan takbir yang tertinggal beserta bacaannya, lalu salam.</li>
+    </ul>
+    <p class="ft">Ketentuan masbuk ini adalah penjelasan ulama fikih, bukan teks hadis tertentu.</p>
+  </div>
+  <div class="sec col">
+    <h2>Dalil setiap bacaan</h2>
     <div class="dlist" id="dlist"></div>
   </div>
+  <div class="sec col">
+    <p class="ft" style="margin-bottom:12px">Tata cara dan bacaan di sini mengikuti praktik mazhab Syafi'i yang umum di Indonesia, dengan pilihan bacaan terpendek yang sah. Melafalkan niat hukumnya sunah; yang wajib adalah niat di dalam hati. Durasi pada mode praktik hanya perkiraan untuk berlatih. Untuk perbedaan pendapat atau bacaan yang lebih panjang, tanyakan kepada ustaz atau pengurus masjid setempat.</p>
+  </div>
 </section>
-
-<footer class="band">
-  <div class="wrap"><p>Tata cara dan bacaan di sini mengikuti praktik mazhab Syafi'i yang umum di Indonesia, dengan pilihan bacaan terpendek yang sah. Melafalkan niat hukumnya sunah; yang wajib adalah niat di dalam hati. Durasi pada mode praktik hanya perkiraan untuk berlatih. Untuk perbedaan pendapat atau bacaan yang lebih panjang, tanyakan kepada ustaz atau pengurus masjid setempat.</p></div>
-</footer>
 </main>
+
+<nav class="tabbar" aria-label="Menu">
+  <button data-tab="langkah" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="2.3"/><path d="M8 9.5h8l-1 6h-2l-.5 5.5h-1L11 15.5H9z"/></svg>Langkah</button>
+  <button data-tab="denah"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg>Denah</button>
+  <button data-tab="kuis"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17.2v.1"/></svg>Kuis</button>
+  <button data-tab="ringkas"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7h6"/></svg>Ringkasan</button>
+</nav>
+
 <div class="toast" id="toast" role="status"></div>
 <aside class="install" id="install" hidden>
   <img src="icons/icon-180.png" alt="" width="44" height="44">
-  <p><b>Pasang di iPhone</b>Ketuk tombol Bagikan <svg viewBox="0 0 24 24" width="16" height="16" aria-label="Bagikan" role="img"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> di Safari (atau ••• lalu Bagikan), pilih <b class="in">Tambah ke Layar Utama</b>, lalu buka aplikasinya sekali selagi ada internet. Sesudah itu bisa dipakai tanpa internet.</p>
+  <p><b>Pasang di iPhone</b>Ketuk tombol Bagikan <svg viewBox="0 0 24 24" width="16" height="16" aria-label="Bagikan" role="img"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> di Safari (atau ••• lalu Bagikan), pilih <b>Tambah ke Layar Utama</b>, lalu buka aplikasinya sekali selagi ada internet.</p>
   <button id="install-x" aria-label="Tutup petunjuk pemasangan">&times;</button>
 </aside>
 
@@ -521,21 +562,36 @@ $('o-art').addEventListener('change',e=>{S.art=e.target.checked;render();save()}
 $('o-hafal').addEventListener('change',e=>{S.hafal=e.target.checked;peeked=false;render();save()});
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('input,a'))return;
-  if(e.target!==document.body&&!e.target.closest('#langkah'))return;
-  const r=$('langkah').getBoundingClientRect();if(r.bottom<200||r.top>innerHeight-100)return;
+  if($('langkah').hidden)return;
   if(e.key==='ArrowRight')go(S.i+1);
   else if(e.key==='ArrowLeft')go(S.i-1);
   else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();togglePlay()}
 });
-// highlight nav link of the section in view
-const links=[...document.querySelectorAll('.links a')];
-const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.classList.toggle('on',a.hash==='#'+e.target.id)},{rootMargin:'-40% 0px -55% 0px'});
-for(const a of links)so.observe(document.querySelector(a.hash));
 
-// on phones only the nav row of the header stays pinned; anchors land below it
-const bar=document.querySelector('.bar');
-function fitBar(){const safe=parseFloat(getComputedStyle(bar).paddingTop)-10;const off=innerWidth<=820?bar.querySelector('.links').offsetTop-safe:0;bar.style.top=-off+'px';document.documentElement.style.scrollPaddingTop=(bar.offsetHeight-off+8)+'px'}
-new ResizeObserver(fitBar).observe(bar);
+/* ---------- iOS-style tabs ---------- */
+const tabs=[...document.querySelectorAll('.tabbar button')];
+function show(id,remember=true){
+  const sc=document.getElementById(id);
+  if(!sc||!sc.classList.contains('screen'))id='langkah';
+  for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==id;
+  for(const t of tabs){if(t.dataset.tab===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
+  if(id!=='langkah'&&playing)setPlay(false);
+  window.scrollTo(0,0);
+  if(remember)try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+for(const t of tabs)t.addEventListener('click',()=>{
+  if(t.getAttribute('aria-current')==='page'){window.scrollTo({top:0,behavior:'smooth'});return}
+  show(t.dataset.tab);
+});
+show(location.hash.slice(1)||'langkah',false);
+// the small centred title appears once the large title scrolls under the bar
+const tio=new IntersectionObserver(es=>{for(const e of es)e.target.closest('.screen').querySelector('.navbar').classList.toggle('small',!e.isIntersecting)},{rootMargin:'-56px 0px 0px 0px'});
+for(const h of document.querySelectorAll('.hero h1'))tio.observe(h);
+// swipe the step card left or right to change step
+let sx=0,sy=0;const stage=$('stage');
+stage.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+stage.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>60&&Math.abs(dy)<45){go(S.i+(dx<0?1:-1));save()}},{passive:true});
 function snap(){window.claude?.hot?.snapshot?.(()=>({...S}))}
 function save(){try{localStorage.setItem('jenazah-pref',JSON.stringify({g:S.g,r:S.r,lat:S.lat,art:S.art,hafal:S.hafal}))}catch(e){}}
 function start(d){
