@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1514);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#55625f,#9fb1ad);
---deep:#0f3b3a;--deep2:#164d4b;--sand:#e0b85a;--sandink:#3d2c05;--ok:#1f8a5b;--no:#c2412d;
+--deep:#0f3b3a;--deep2:#164d4b;--sand:#e0b85a;--sandink:#3d2c05;--ok:#1a7a50;--no:#c2412d;
 --card:light-dark(#f3f6f5,#12201f);--line:light-dark(#d8e0de,#24403e);--chip:light-dark(#ffffff,#0f1c1b);
 --hi:light-dark(#0f3b3a,#e0b85a);--hiink:light-dark(#ffffff,#3d2c05)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -28,7 +28,9 @@ h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
 h3{font-size:19px;font-weight:700}
 p{margin:0}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--sand);outline-offset:2px}
+:root{--focus:light-dark(#0f3b3a,#e0b85a)}.bar,.mapsec,.fig{--focus:#e0b85a}
+button:focus-visible,a:focus-visible,label:focus-within,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* app bar */
 .bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#f2f7f6;padding:10px max(4vw,16px) 0;box-shadow:0 2px 14px #0003}
@@ -37,7 +39,7 @@ button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--
 .seg{display:inline-flex;background:#0a2b2a;border-radius:12px;padding:4px;gap:4px}
 .seg button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#e6f1ef;font-weight:600;font-size:15px;transition:background .25s,color .25s}
 .seg button[aria-pressed=true]{background:var(--sand);color:var(--sandink)}
-.links{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
+.bar .links{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;margin-top:8px}
 .links a{flex:none;color:#cfe2df;text-decoration:none;padding:10px 14px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
 .links a.on{color:#fff;border-color:var(--sand)}
 
@@ -60,7 +62,8 @@ button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--
 .big{font-size:44px;font-weight:800;line-height:1;color:var(--hi);min-width:1.4em}
 .dots{display:flex;gap:6px;margin-top:6px}
 .dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--mute);transition:background .3s,border-color .3s,transform .3s}
-.dots i.on{background:var(--sand);border-color:var(--sand);color:var(--sandink)}
+.dots i.on{background:var(--sand);border-color:var(--hi);color:var(--sandink)}
+.dots i{border-color:var(--mute)}
 .dots i.now{transform:scale(1.25)}
 .do{font-size:15px;color:var(--mute);margin-bottom:12px}
 .do b{color:var(--ink)}
@@ -72,17 +75,19 @@ button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--
 .note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card);font-size:15px}
 .txt{position:relative}
 .hide .txt>*{filter:blur(9px);user-select:none;transition:filter .3s}
+.hide #dalil,.hide #note{display:none}
 .peek{display:none;position:absolute;inset:0;margin:auto;width:max-content;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--sand);color:var(--sandink);font-weight:800;z-index:1;filter:none!important}
 .hide .peek{display:block}
 .opts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:auto;padding-top:14px}
 .opts label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;border-radius:8px;font-size:15px}
-.opts input{width:20px;height:20px;accent-color:var(--deep)}
+.opts input{width:20px;height:20px;accent-color:var(--hi)}
 
 /* control bar */
 .ctrl{margin-top:16px;background:var(--card);border-radius:18px;padding:12px;display:grid;gap:12px}
 .segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .segs button{border:0;background:none;padding:0;color:var(--mute);font-size:13px;font-weight:600;text-align:left;min-height:44px;display:flex;flex-direction:column;gap:6px;justify-content:center}
-.segs span.tr{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.segs span.tr{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;box-shadow:inset 0 0 0 1px var(--mute)}
+.segs button[aria-current=step] .tr{height:10px;outline:2px solid var(--hi);outline-offset:2px}
 .segs span.fl{display:block;height:100%;width:0;background:var(--hi)}
 .segs button.done .fl{width:100%}
 .segs button[aria-current=step]{color:var(--ink)}
@@ -91,8 +96,8 @@ button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--
 .btns #play{background:var(--hi);border-color:var(--hi);color:var(--hiink);flex:1;max-width:280px}
 .btns button:disabled{opacity:.4;cursor:default}
 .btns svg{width:20px;height:20px;fill:currentColor}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120%);background:var(--sand);color:var(--sandink);padding:14px 20px;border-radius:14px;font-weight:700;box-shadow:0 8px 30px #0004;transition:transform .4s cubic-bezier(.3,1.4,.5,1);z-index:9;max-width:calc(100% - 32px)}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;width:max-content;background:var(--sand);color:var(--sandink);padding:14px 20px;border-radius:14px;font-weight:700;box-shadow:0 8px 30px #0004;transition:transform .4s cubic-bezier(.3,1.4,.5,1),visibility .4s;z-index:9;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 
 /* map */
 .mapsec{background:var(--deep);color:#f2f7f6}
@@ -189,13 +194,14 @@ footer{font-size:14px;color:var(--mute)}
       <article class="read" id="read">
         <div class="top">
           <div class="big" id="num">Niat</div>
-          <div><h3 id="ttl"></h3><div class="dots" id="dots" aria-label="Jumlah takbir"></div></div>
+          <div><h3 id="ttl"></h3><div class="dots" id="dots" role="img" aria-label="Jumlah takbir"></div></div>
         </div>
-        <div class="body" id="body" aria-live="polite">
+        <p class="sr-only" id="stat" role="status"></p>
+        <div class="body" id="body">
           <p class="do" id="do"></p>
           <div class="txt">
             <button class="peek" id="peek">Lihat bacaan</button>
-            <div class="ar" id="ar" lang="ar"></div>
+            <div class="ar" id="ar" lang="ar" dir="rtl"></div>
             <p class="lat" id="lat"></p>
             <p class="art" id="art"></p>
           </div>
@@ -265,7 +271,7 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="kuis">
   <div class="wrap quiz">
     <h2>Uji hafalan Anda</h2>
-    <div class="qcard" id="qcard" aria-live="polite"></div>
+    <div class="qcard" id="qcard"></div>
   </div>
 </section>
 
@@ -353,7 +359,7 @@ const steps=[
 ];
 
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dal=s=>`<h4>Dalil</h4>${s.dalil.map(d=>`<div class="dl">${d.a?`<div class="da" lang="ar">${d.a}</div>`:''}<p>${d.t} <a href="${d.u}" target="_blank" rel="noopener">${d.s}</a></p></div>`).join('')}<p class="dk">Catatan: ${s.dk}</p>`;
+const dal=s=>`<h4>Dalil</h4>${s.dalil.map(d=>`<div class="dl">${d.a?`<div class="da" lang="ar" dir="rtl">${d.a}</div>`:''}<p>${d.t} <a href="${d.u}" target="_blank" rel="noopener">${d.s}</a></p></div>`).join('')}<p class="dk">Catatan: ${s.dk}</p>`;
 /* ---------- figure animation ---------- */
 const P=$('person'),bub=$('bubble');
 let run=0;
@@ -393,11 +399,16 @@ function render(){
   $('lat').textContent=s.lat(g,r);$('lat').hidden=!S.lat;
   $('art').textContent=s.art(g,r);$('art').hidden=!S.art;
   $('note').innerHTML=s.note;$('dalil').innerHTML=dal(s);$('cap').textContent=s.cap;
+  $('dots').setAttribute('aria-label',s.tk?`Takbir ke-${s.tk} dari 4`:'Belum bertakbir');
   $('read').classList.toggle('hide',S.hafal&&!peeked);
+  for(const id of ['ar','lat','art'])$(id).inert=S.hafal&&!peeked;
   $('peek').textContent='Lihat bacaan';
+  const ae=document.activeElement;
+  if((ae===$('prev')&&S.i===0)||(ae===$('next')&&S.i===steps.length-1))$('play').focus();
   $('prev').disabled=S.i===0;$('next').disabled=S.i===steps.length-1;
+  if(!playing)label();
   $('o-lat').checked=S.lat;$('o-art').checked=S.art;$('o-hafal').checked=S.hafal;
-  if(last!==S.i){const b=$('body');b.style.animation='none';b.offsetHeight;b.style.animation='';move(s.mv);last=S.i}
+  if(last!==S.i){const b=$('body');b.style.animation='none';b.offsetHeight;b.style.animation='';if(last!==-1)$('stat').textContent=`Langkah ${S.i+1} dari ${steps.length}: ${s.ttl}`;move(s.mv);last=S.i}
   // map
   $('imam').style.transform=`translateX(${L(g)?142:0}px)`;
   $('mapj').textContent=L(g)?'jenazah laki-laki':'jenazah perempuan';
@@ -407,23 +418,25 @@ function render(){
   snap();
 }
 let peeked=false;
-function go(i){i=Math.max(0,Math.min(steps.length-1,i));if(i!==S.i){S.i=i;el=0;peeked=false}render()}
+function go(i){i=Math.max(0,Math.min(steps.length-1,i));if(i!==S.i){S.i=i;el=0;peeked=false;finished=false}render()}
 
 /* ---------- practice mode ---------- */
-let playing=false,el=0,t0=0;
-function setPlay(p){playing=p;$('pl').textContent=p?'Jeda':(S.i>0||el>0?'Lanjutkan':'Mulai praktik');
+let playing=false,el=0,t0=0,raf=0,finished=false;
+function label(){$('pl').textContent=playing?'Jeda':finished?'Ulangi praktik':(S.i>0||el>0?'Lanjutkan':'Mulai praktik')}
+function setPlay(p){playing=p;label();
   $('pic').innerHTML=p?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
-  if(p){t0=performance.now();requestAnimationFrame(tick)}}
+  cancelAnimationFrame(raf);if(p){t0=performance.now();raf=requestAnimationFrame(tick)}}
+function togglePlay(){if(!playing&&finished){finished=false;go(0)}setPlay(!playing)}
 function tick(now){
   if(!playing)return;
-  el+=(now-t0)/1000;t0=now;
+  el+=Math.min(.25,Math.max(0,(now-t0)/1000));t0=now;
   const d=steps[S.i].sec;
   $('f'+S.i).style.width=Math.min(100,el/d*100)+'%';
   if(el>=d){
-    if(S.i===steps.length-1){setPlay(false);el=0;toast('Sholat jenazah selesai. Semoga Allah menerima doa kita untuk almarhum'+(L(S.g)?'':'ah')+'.');$('pl').textContent='Ulangi praktik';return}
-    S.i++;el=0;render();
+    if(S.i===steps.length-1){setPlay(false);el=0;toast('Sholat jenazah selesai. Semoga Allah menerima doa kita untuk almarhum'+(L(S.g)?'':'ah')+'.');finished=true;label();return}
+    go(S.i+1);
   }
-  requestAnimationFrame(tick);
+  raf=requestAnimationFrame(tick);
 }
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4500)}
 
@@ -447,11 +460,11 @@ const order=(n,k)=>[0,1,2,3].map(j=>(j+n*3+k)%4); // fixed shuffle per question
 function quiz(){
   const c=$('qcard');
   if(S.q>=Q.length){
-    c.innerHTML=`<div class="qhead"><span>Selesai</span><span>${Q.length} soal</span></div><div class="score">${S.qs}/${Q.length}</div><p class="qx">${S.qs===Q.length?'Sempurna. Anda sudah hafal urutannya.':S.qs>=5?'Bagus. Ulangi sekali lagi supaya semakin mantap.':'Coba putar lagi mode praktik, lalu ulangi kuis.'}</p><button class="qn" id="qr">Ulangi kuis</button>`;return}
+    c.innerHTML=`<div class="qhead"><span>Selesai</span><span>${Q.length} soal</span></div><div class="score" tabindex="-1">${S.qs}/${Q.length}</div><p class="qx">${S.qs===Q.length?'Sempurna. Anda sudah hafal urutannya.':S.qs>=5?'Bagus. Ulangi sekali lagi supaya semakin mantap.':'Coba putar lagi mode praktik, lalu ulangi kuis.'}</p><button class="qn" id="qr">Ulangi kuis</button>`;return}
   const it=Q[S.q],ord=order(S.q,1);
   c.innerHTML=`<div class="qhead"><span>Soal ${S.q+1} dari ${Q.length}</span><span>Skor ${S.qs}</span></div>
   <div class="qbar"><i style="width:${S.q/Q.length*100}%"></i></div>
-  <p class="qq">${it.q}</p>
+  <p class="qq" tabindex="-1">${it.q}</p>
   <div class="qo">${ord.map(j=>`<button data-o="${j}" id="qo${j}">${it.o[j]}</button>`).join('')}</div>
   <p class="qx" id="qx"></p><div id="qnw"></div>`;
   if(S.qa!==null)mark(S.qa,false);
@@ -460,10 +473,12 @@ function mark(j,score){
   const it=Q[S.q];
   for(const b of document.querySelectorAll('[data-o]')){b.disabled=true;if(+b.dataset.o===0)b.classList.add('ok')}
   if(j!==0)$('qo'+j).classList.add('no');
+  document.querySelector('[data-o="0"]').insertAdjacentHTML('beforeend',' <span class="sr-only">(jawaban benar)</span>');
+  if(j!==0)$('qo'+j).insertAdjacentHTML('beforeend',' <span class="sr-only">(pilihan Anda, salah)</span>');
   if(score&&j===0)S.qs++;
   S.qa=j;
   $('qx').textContent=(j===0?'Benar. ':'Belum tepat. ')+it.x;
-  $('qnw').innerHTML=`<button class="qn" id="qn">${S.q===Q.length-1?'Lihat hasil':'Soal berikutnya'}</button>`;
+  $('qnw').innerHTML=`<button class="qn" id="qn" aria-describedby="qx">${S.q===Q.length-1?'Lihat hasil':'Soal berikutnya'}</button>`;
   if(score)$('qn').focus();
 }
 
@@ -476,27 +491,33 @@ document.addEventListener('click',e=>{
   else if(b.dataset.o!==undefined){mark(+b.dataset.o,true);snap()}
   else if(b.id==='prev')go(S.i-1);
   else if(b.id==='next')go(S.i+1);
-  else if(b.id==='play'){if(!playing&&S.i===steps.length-1&&el===0&&$('pl').textContent==='Ulangi praktik'){S.i=0;render()}setPlay(!playing)}
+  else if(b.id==='play')togglePlay();
   else if(b.id==='replay'){move(steps[S.i].mv)}
-  else if(b.id==='peek'){peeked=true;$('read').classList.remove('hide')}
-  else if(b.id==='qn'){S.q++;S.qa=null;quiz();snap()}
-  else if(b.id==='qr'){S.q=0;S.qs=0;S.qa=null;quiz();snap()}
+  else if(b.id==='peek'){peeked=true;$('read').classList.remove('hide');for(const id of ['ar','lat','art'])$(id).inert=false;$('ar').tabIndex=-1;$('ar').focus()}
+  else if(b.id==='qn'){S.q++;S.qa=null;quiz();snap();$('qcard').querySelector('.qq,.score').focus()}
+  else if(b.id==='qr'){S.q=0;S.qs=0;S.qa=null;quiz();snap();$('qcard').querySelector('.qq').focus()}
   save();
 });
 $('o-lat').addEventListener('change',e=>{S.lat=e.target.checked;render();save()});
 $('o-art').addEventListener('change',e=>{S.art=e.target.checked;render();save()});
 $('o-hafal').addEventListener('change',e=>{S.hafal=e.target.checked;peeked=false;render();save()});
 document.addEventListener('keydown',e=>{
-  if(e.target.closest('input'))return;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('input,a'))return;
+  if(e.target!==document.body&&!e.target.closest('#langkah'))return;
+  const r=$('langkah').getBoundingClientRect();if(r.bottom<200||r.top>innerHeight-100)return;
   if(e.key==='ArrowRight')go(S.i+1);
   else if(e.key==='ArrowLeft')go(S.i-1);
-  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();setPlay(!playing)}
+  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();togglePlay()}
 });
 // highlight nav link of the section in view
 const links=[...document.querySelectorAll('.links a')];
 const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.classList.toggle('on',a.hash==='#'+e.target.id)},{rootMargin:'-40% 0px -55% 0px'});
 for(const a of links)so.observe(document.querySelector(a.hash));
 
+// on phones only the nav row of the header stays pinned; anchors land below it
+const bar=document.querySelector('.bar');
+function fitBar(){const off=innerWidth<=820?bar.querySelector('.links').offsetTop:0;bar.style.top=-off+'px';document.documentElement.style.scrollPaddingTop=(bar.offsetHeight-off+8)+'px'}
+new ResizeObserver(fitBar).observe(bar);
 function snap(){window.claude?.hot?.snapshot?.(()=>({...S}))}
 function save(){try{localStorage.setItem('jenazah-pref',JSON.stringify({g:S.g,r:S.r,lat:S.lat,art:S.art,hafal:S.hafal}))}catch(e){}}
 function start(d){
