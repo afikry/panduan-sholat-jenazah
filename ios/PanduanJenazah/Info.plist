@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>Sholat Jenazah</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Untuk merekam bacaan sholat jenazah dengan suara Anda.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

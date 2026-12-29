@@ -2,7 +2,7 @@ name: iOS build
 
 on:
   push:
-    paths: ['ios/**', 'index.html', 'fonts/**', 'pose/**', 'icons/**', '.github/workflows/ios.yml']
+    paths: ['ios/**', 'index.html', 'fonts/**', 'pose/**', 'icons/**', 'audio/**', '.github/workflows/ios.yml']
   workflow_dispatch:
 
 permissions:

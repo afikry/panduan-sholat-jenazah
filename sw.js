@@ -1,6 +1,6 @@
 // Service worker: keeps the whole guide available offline.
 // Bump VERSION whenever any cached file changes so phones pick up the new copy.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'jenazah-' + VERSION;
 const FILES = [
   './',
@@ -15,6 +15,17 @@ const FILES = [
   "./fonts/Amiri-latin-ext-4.woff2",
   "./fonts/PlusJakartaSans-latin-7.woff2",
   "./fonts/PlusJakartaSans-latin-ext-6.woff2",
+  './audio/fatihah.mp3',
+  './audio/niat-l-m.mp3',
+  './audio/niat-l-i.mp3',
+  './audio/niat-p-m.mp3',
+  './audio/niat-p-i.mp3',
+  './audio/shalawat.mp3',
+  './audio/doa3-l.mp3',
+  './audio/doa3-p.mp3',
+  './audio/doa4-l.mp3',
+  './audio/doa4-p.mp3',
+  './audio/salam.mp3',
   './pose/berdiri.png',
   './pose/takbir.png',
   './pose/sedekap.png',

@@ -19,6 +19,7 @@ struct GuideView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = []
         // Tells the page it runs inside the app, so it hides the "Add to Home Screen" hint.
         let flag = WKUserScript(source: "window.__nativeApp = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true)
         config.userContentController.addUserScript(flag)
@@ -49,6 +50,14 @@ struct GuideView: UIViewRepresentable {
                 return
             }
             decisionHandler(.allow)
+        }
+
+        // Lets the page ask for the microphone to record a reading (iOS shows its own prompt).
+        @available(iOS 15.0, *)
+        func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                     initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType,
+                     decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+            decisionHandler(type == .microphone ? .prompt : .deny)
         }
 
         // target="_blank" links arrive here instead.

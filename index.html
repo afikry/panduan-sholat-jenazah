@@ -106,6 +106,17 @@ label.row{cursor:pointer}
 .ar{font-family:Amiri,"Geeza Pro","Traditional Arabic",serif;direction:rtl;text-align:right;font-size:28px;line-height:2}
 .lat{margin-top:8px;font-style:italic;font-size:16px}
 .art{margin-top:6px;color:var(--mute);font-size:16px}
+.audio{margin:0 0 14px}
+.abtns{display:flex;flex-wrap:wrap;gap:8px}
+.ab{min-height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--card2);color:var(--hi);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.ab[hidden]{display:none}
+.ab svg{width:16px;height:16px;fill:currentColor}
+#aplay{background:var(--hi);color:var(--hiink)}
+.rdot{width:11px;height:11px;border-radius:50%;background:#ff3b30;flex:none}
+.ab.rec.on{background:#ff3b30;color:#fff}.ab.rec.on .rdot{background:#fff;border-radius:2px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.ab.del{color:#ff3b30}
+.asrc{font-size:13px;color:var(--mute);margin-top:6px}.asrc:empty{display:none}
 .note{margin-top:14px;padding:12px;border-radius:10px;background:var(--card2);font-size:15px}
 .txt{position:relative}
 .hide .txt>*{filter:blur(9px);user-select:none;-webkit-user-select:none;transition:filter .3s}
@@ -230,6 +241,14 @@ ol.group,ul.group{margin:0;padding:0;list-style:none}
       <p class="sr-only" id="stat" role="status"></p>
       <div class="body" id="body">
         <p class="do" id="do"></p>
+        <div class="audio" id="audio">
+          <div class="abtns">
+            <button class="ab" id="aplay" hidden><svg viewBox="0 0 24 24" id="aic"><path d="M8 5v14l11-7z"/></svg><span id="apl">Dengarkan</span></button>
+            <button class="ab rec" id="arec" hidden><span class="rdot"></span><span id="arl">Rekam</span></button>
+            <button class="ab del" id="adel" hidden>Hapus rekaman</button>
+          </div>
+          <p class="asrc" id="asrc"></p>
+        </div>
         <div class="txt">
           <button class="peek" id="peek">Lihat bacaan</button>
           <div class="ar" id="ar" lang="ar" dir="rtl"></div>
@@ -337,7 +356,7 @@ ol.group,ul.group{margin:0;padding:0;list-style:none}
     <div class="dlist" id="dlist"></div>
   </div>
   <div class="sec col">
-    <p class="ft" style="margin-bottom:12px">Tata cara dan bacaan di sini mengikuti praktik mazhab Syafi'i yang umum di Indonesia, dengan pilihan bacaan terpendek yang sah. Melafalkan niat hukumnya sunah; yang wajib adalah niat di dalam hati. Durasi pada mode praktik hanya perkiraan untuk berlatih. Untuk perbedaan pendapat atau bacaan yang lebih panjang, tanyakan kepada ustaz atau pengurus masjid setempat.</p>
+    <p class="ft" style="margin-bottom:12px">Tata cara dan bacaan di sini mengikuti praktik mazhab Syafi'i yang umum di Indonesia, dengan pilihan bacaan terpendek yang sah. Melafalkan niat hukumnya sunah; yang wajib adalah niat di dalam hati. Durasi pada mode praktik hanya perkiraan untuk berlatih. Untuk perbedaan pendapat atau bacaan yang lebih panjang, tanyakan kepada ustaz atau pengurus masjid setempat. Audio Al-Fatihah: Mishary Rasyid Alafasy, dari EveryAyah.com. Audio bacaan lainnya dibuat dengan suara AI (Google) dan belum diperiksa ustaz, jadi jadikan teks Arab sebagai pegangan.</p>
   </div>
 </section>
 </main>
@@ -365,7 +384,7 @@ const fatihahAr='بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح
 
 const steps=[
  {tab:'Niat',dalil:[{a:'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ',t:'“Sesungguhnya setiap amal tergantung pada niatnya.”',s:'HR. Al-Bukhari no. 1 dan Muslim no. 1907',u:'https://sunnah.com/bukhari:1'}],
-  dk:'Lafaz niat yang diucapkan adalah rumusan ulama mazhab Syafi‘i, bukan lafaz yang berasal dari hadis.',num:'Niat',tk:0,sec:8,mv:'niat',ttl:'Niat di dalam hati',
+  dk:'Lafaz niat yang diucapkan adalah rumusan ulama mazhab Syafi‘i, bukan lafaz yang berasal dari hadis.',num:'Niat',tk:0,sec:9,au:(g,r)=>`audio/niat-${g}-${r}.mp3`,by:'suara AI (Google). Periksa pelafalannya dengan ustaz',mv:'niat',ttl:'Niat di dalam hati',
   cap:'Berdiri tegak menghadap kiblat, tangan lurus di samping badan.',
   do:'Berdiri di belakang jenazah. Hadirkan niat di hati bersamaan dengan takbir pertama.',
   ar:(g,r)=>`أُصَلِّيْ عَلٰى ${L(g)?'هٰذَا الْمَيِّتِ':'هٰذِهِ الْمَيِّتَةِ'} أَرْبَعَ تَكْبِيْرَاتٍ فَرْضَ الْكِفَايَةِ ${r==='i'?'إِمَامًا':'مَأْمُوْمًا'} لِلّٰهِ تَعَالٰى`,
@@ -375,7 +394,7 @@ const steps=[
  {tab:'Takbir 1',dalil:[{a:'صَلَّيْتُ خَلْفَ ابْنِ عَبَّاسٍ عَلَى جَنَازَةٍ فَقَرَأَ بِفَاتِحَةِ الْكِتَابِ قَالَ لِيَعْلَمُوا أَنَّهَا سُنَّةٌ',t:'Thalhah bin Abdullah: “Aku sholat jenazah di belakang Ibnu Abbas. Ia membaca Al-Fatihah, lalu berkata: agar mereka tahu bahwa itu sunah (Nabi ﷺ).”',s:'HR. Al-Bukhari no. 1335',u:'https://sunnah.com/bukhari:1335'},
    {a:'السُّنَّةُ فِي الصَّلاَةِ عَلَى الْجَنَازَةِ أَنْ يَقْرَأَ فِي التَّكْبِيرَةِ الأُولَى بِأُمِّ الْقُرْآنِ مُخَافَتَةً ثُمَّ يُكَبِّرَ ثَلاَثًا وَالتَّسْلِيمُ عِنْدَ الآخِرَةِ',t:'Abu Umamah: “Sunah dalam sholat jenazah adalah membaca Ummul Qur’an pada takbir pertama dengan pelan, kemudian bertakbir tiga kali, dan salam pada yang terakhir.”',s:'HR. An-Nasa’i no. 1989, sahih',u:'https://sunnah.com/nasai:1989'},
    {t:'Jumlah empat takbir: Nabi ﷺ menyalatkan Raja Najasyi dan bertakbir empat kali.',s:'HR. Al-Bukhari no. 1245 dan Muslim no. 951',u:'https://sunnah.com/bukhari:1245'}],
-  dk:'Tidak membaca doa iftitah adalah pendapat ulama Syafi‘i, karena sholat jenazah dibangun di atas keringkasan.',num:'1',tk:1,sec:45,mv:'takbir',ttl:'Takbir pertama, lalu Al-Fatihah',
+  dk:'Tidak membaca doa iftitah adalah pendapat ulama Syafi‘i, karena sholat jenazah dibangun di atas keringkasan.',num:'1',tk:1,sec:52,au:'audio/fatihah.mp3',by:'Mishary Rasyid Alafasy',mv:'takbir',ttl:'Takbir pertama, lalu Al-Fatihah',
   cap:'Angkat kedua tangan sejajar telinga sambil bertakbir, lalu bersedekap di dada.',
   do:'Ucapkan <b>Allāhu akbar</b> sambil mengangkat tangan, bersedekap, lalu baca Al-Fatihah.',
   ar:()=>fatihahAr,
@@ -383,7 +402,7 @@ const steps=[
   art:()=>'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang. Segala puji bagi Allah, Tuhan seluruh alam. Yang Maha Pengasih, Maha Penyayang. Pemilik hari pembalasan. Hanya kepada-Mu kami menyembah dan hanya kepada-Mu kami memohon pertolongan. Tunjukilah kami jalan yang lurus, yaitu jalan orang-orang yang telah Engkau beri nikmat, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat. Kabulkanlah.',
   note:'Doa iftitah tidak dibaca dalam sholat jenazah. Cukup ta‘awuz pelan, lalu Al-Fatihah.'},
  {tab:'Takbir 2',dalil:[{a:'ثُمَّ يُصَلِّيَ عَلَى النَّبِيِّ ﷺ وَيُخْلِصَ الصَّلَاةَ فِي التَّكْبِيرَاتِ الثَّلَاثِ',t:'Abu Umamah bin Sahl, dari para sahabat Nabi ﷺ: setelah takbir pertama dan Al-Fatihah, “kemudian bershalawat atas Nabi ﷺ dan mengikhlaskan doa (untuk jenazah) pada takbir-takbir berikutnya,” lalu salam dengan pelan.',s:'HR. Al-Hakim, al-Mustadrak no. 1347; sanadnya dinilai sahih',u:'https://en.tohed.com/hadith/mustadrak-hakim/1347/'}],
-  dk:'Hadis ini memberi urutan: Al-Fatihah, shalawat, lalu doa. Menempatkan shalawat tepat setelah takbir kedua adalah pemahaman ulama Syafi‘i atas urutan tersebut. Lafaz shalawat yang pendek ini adalah kadar minimal menurut para ulama.',num:'2',tk:2,sec:15,mv:'takbir',ttl:'Takbir kedua, lalu shalawat',
+  dk:'Hadis ini memberi urutan: Al-Fatihah, shalawat, lalu doa. Menempatkan shalawat tepat setelah takbir kedua adalah pemahaman ulama Syafi‘i atas urutan tersebut. Lafaz shalawat yang pendek ini adalah kadar minimal menurut para ulama.',num:'2',tk:2,sec:15,au:'audio/shalawat.mp3',by:'suara AI (Google). Periksa pelafalannya dengan ustaz',mv:'takbir',ttl:'Takbir kedua, lalu shalawat',
   cap:'Angkat tangan lagi sambil bertakbir, lalu kembali bersedekap.',
   do:'Ucapkan <b>Allāhu akbar</b> sambil mengangkat tangan, bersedekap, lalu baca shalawat.',
   ar:()=>'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ',
@@ -392,7 +411,7 @@ const steps=[
   note:'Ini bentuk shalawat yang pendek. Jika hafal, boleh dilanjutkan dengan shalawat Ibrahimiyah seperti dalam tasyahud akhir.'},
  {tab:'Takbir 3',dalil:[{a:'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ',t:'Auf bin Malik mendengar Nabi ﷺ membaca doa ini ketika menyalatkan jenazah, sampai ia berharap dirinyalah jenazah itu.',s:'HR. Muslim no. 963',u:'https://sunnah.com/muslim:963a'},
    {a:'إِذَا صَلَّيْتُمْ عَلَى الْمَيِّتِ فَأَخْلِصُوا لَهُ الدُّعَاءَ',t:'“Jika kalian menyalatkan jenazah, ikhlaskanlah doa untuknya.”',s:'HR. Abu Dawud no. 3199 dan Ibnu Majah no. 1497',u:'https://sunnah.com/ibnmajah:1497'}],
-  dk:'Bentuk perempuan (lahā, warhamhā) adalah penyesuaian kata ganti menurut kaidah bahasa Arab, sebagaimana dijelaskan ulama.',num:'3',tk:3,sec:15,mv:'takbir',ttl:'Takbir ketiga, lalu doa untuk jenazah',
+  dk:'Bentuk perempuan (lahā, warhamhā) adalah penyesuaian kata ganti menurut kaidah bahasa Arab, sebagaimana dijelaskan ulama.',num:'3',tk:3,sec:15,au:g=>`audio/doa3-${g}.mp3`,by:'suara AI (Google). Periksa pelafalannya dengan ustaz',mv:'takbir',ttl:'Takbir ketiga, lalu doa untuk jenazah',
   cap:'Angkat tangan sambil bertakbir, bersedekap, lalu doakan jenazah dengan khusyuk.',
   do:'Ucapkan <b>Allāhu akbar</b> sambil mengangkat tangan, bersedekap, lalu doakan jenazah.',
   ar:g=>L(g)?'اَللّٰهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ':'اَللّٰهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا',
@@ -400,7 +419,7 @@ const steps=[
   art:()=>'Ya Allah, ampunilah dia, rahmatilah dia, selamatkanlah dia, dan maafkanlah dia.',
   note:'Akhiran berubah sesuai jenazah: <b>-hu</b> untuk laki-laki, <b>-hā</b> untuk perempuan. Doa ini adalah rukun, jadi jangan dilewatkan.'},
  {tab:'Takbir 4',dalil:[{a:'اللَّهُمَّ لاَ تَحْرِمْنَا أَجْرَهُ وَلاَ تُضِلَّنَا بَعْدَهُ',t:'Bagian dari doa Nabi ﷺ untuk jenazah yang diriwayatkan Abu Hurairah.',s:'HR. Abu Dawud no. 3201 (sahih menurut Al-Albani) dan Ibnu Majah no. 1498 (hasan)',u:'https://sunnah.com/ibnmajah:1498'}],
-  dk:'Dalam riwayat ini lafaznya “wa lā tudhillanā ba‘dahu” (jangan Engkau sesatkan kami sesudahnya). Lafaz “wa lā taftinnā ba‘dahu” dan tambahan “waghfir lanā wa lahu” adalah lafaz yang masyhur di kitab-kitab fikih dan dipakai luas di Indonesia. Membacanya setelah takbir keempat adalah pendapat ulama Syafi‘i.',num:'4',tk:4,sec:15,mv:'takbir',ttl:'Takbir keempat, lalu doa penutup',
+  dk:'Dalam riwayat ini lafaznya “wa lā tudhillanā ba‘dahu” (jangan Engkau sesatkan kami sesudahnya). Lafaz “wa lā taftinnā ba‘dahu” dan tambahan “waghfir lanā wa lahu” adalah lafaz yang masyhur di kitab-kitab fikih dan dipakai luas di Indonesia. Membacanya setelah takbir keempat adalah pendapat ulama Syafi‘i.',num:'4',tk:4,sec:15,au:g=>`audio/doa4-${g}.mp3`,by:'suara AI (Google). Periksa pelafalannya dengan ustaz',mv:'takbir',ttl:'Takbir keempat, lalu doa penutup',
   cap:'Takbir terakhir: angkat tangan, bersedekap, lalu baca doa penutup.',
   do:'Ucapkan <b>Allāhu akbar</b> sambil mengangkat tangan, bersedekap, lalu baca doa ini.',
   ar:g=>L(g)?'اَللّٰهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تَفْتِنَّا بَعْدَهُ وَاغْفِرْ لَنَا وَلَهُ':'اَللّٰهُمَّ لَا تَحْرِمْنَا أَجْرَهَا وَلَا تَفْتِنَّا بَعْدَهَا وَاغْفِرْ لَنَا وَلَهَا',
@@ -408,7 +427,7 @@ const steps=[
   art:()=>'Ya Allah, janganlah Engkau halangi kami dari pahalanya, janganlah Engkau beri kami fitnah sesudahnya, dan ampunilah kami serta dia.',
   note:'Doa setelah takbir keempat hukumnya sunah. Jika lupa, sholat tetap sah.'},
  {tab:'Salam',dalil:[{a:'وَالتَّسْلِيمُ عِنْدَ الآخِرَةِ',t:'Abu Umamah: “…dan salam pada (takbir) yang terakhir.”',s:'HR. An-Nasa’i no. 1989, sahih',u:'https://sunnah.com/nasai:1989'}],
-  dk:'Salam kedua ke kiri adalah sunah menurut mazhab Syafi‘i, mengikuti tata cara salam dalam sholat biasa.',num:'Salam',tk:4,sec:8,mv:'salam',ttl:'Salam ke kanan dan ke kiri',
+  dk:'Salam kedua ke kiri adalah sunah menurut mazhab Syafi‘i, mengikuti tata cara salam dalam sholat biasa.',num:'Salam',tk:4,sec:8,au:'audio/salam.mp3',by:'suara AI (Google). Periksa pelafalannya dengan ustaz',mv:'salam',ttl:'Salam ke kanan dan ke kiri',
   cap:'Menoleh ke kanan sambil salam, lalu ke kiri. Tanpa rukuk dan sujud. Panah menunjukkan arah menoleh.',
   do:'Langsung salam sambil menoleh ke kanan, lalu ke kiri.',
   ar:()=>'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ',
@@ -467,7 +486,7 @@ function render(){
   $('prev').disabled=S.i===0;$('next').disabled=S.i===steps.length-1;
   if(!playing)label();
   $('o-lat').checked=S.lat;$('o-art').checked=S.art;$('o-hafal').checked=S.hafal;
-  if(last!==S.i){const b=$('body');b.style.animation='none';b.offsetHeight;b.style.animation='';if(last!==-1)$('stat').textContent=`Langkah ${S.i+1} dari ${steps.length}: ${s.ttl}`;move(s.mv);last=S.i}
+  if(last!==S.i){const b=$('body');b.style.animation='none';b.offsetHeight;b.style.animation='';if(last!==-1)$('stat').textContent=`Langkah ${S.i+1} dari ${steps.length}: ${s.ttl}`;move(s.mv);last=S.i;audioUI(true)}else audioUI(false)
   // map
   $('imam').style.transform=`translateX(${L(g)?142:0}px)`;
   $('mapj').textContent=L(g)?'jenazah laki-laki':'jenazah perempuan';
@@ -479,10 +498,55 @@ function render(){
 let peeked=false;
 function go(i){i=Math.max(0,Math.min(steps.length-1,i));if(i!==S.i){S.i=i;el=0;peeked=false;finished=false}render()}
 
+
+/* ---------- audio: bundled recitation, or the user's own recording ---------- */
+const AU=new Audio();AU.preload='none';
+let auKey=null,auSrc='',recUrl=null,mr=null;
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+let dbp=null;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('jenazah-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('rec');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
+function idb(mode,fn){return db().then(d=>new Promise((res,rej)=>{const t=d.transaction('rec',mode),q=fn(t.objectStore('rec'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)}))}
+const recGet=k=>idb('readonly',st=>st.get(k)).catch(()=>null);
+function audioLabel(){const on=!AU.paused&&!AU.ended;$('apl').textContent=on?'Jeda':'Dengarkan';$('aic').innerHTML=on?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>'}
+AU.addEventListener('play',audioLabel);AU.addEventListener('pause',audioLabel);AU.addEventListener('ended',audioLabel);
+// key = the exact Arabic text, so a recording follows the reading (laki-laki/perempuan, imam/makmum)
+async function audioUI(stepChanged){
+  const s=steps[S.i],k=s.ar(S.g,S.r),bundled=typeof s.au==='function'?s.au(S.g,S.r):(s.au||'');
+  if(k===auKey&&!stepChanged)return;
+  auKey=k;AU.pause();
+  const mine=await recGet(k);if(auKey!==k)return;
+  if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}
+  auSrc=mine?(recUrl=URL.createObjectURL(mine)):bundled;
+  AU.src=auSrc;audioLabel();
+  $('aplay').hidden=!auSrc;
+  $('arec').hidden=!canRec;$('arl').textContent=bundled&&!mine?'Rekam suara sendiri':'Rekam';
+  $('adel').hidden=!mine;
+  $('asrc').textContent=mine?'Rekaman Anda, tersimpan di perangkat ini. Hapus untuk kembali ke audio bawaan.':bundled?(s.by.startsWith('suara AI')?`Audio: ${s.by}.`:`Dibacakan oleh ${s.by}.`):(canRec?'Belum ada audio untuk bacaan ini. Rekam dengan suara Anda atau minta ustaz membacakannya.':'');
+  if(stepChanged&&playing&&auSrc)AU.play().catch(()=>{});
+}
+function toggleAudio(){if(!auSrc)return;if(AU.paused||AU.ended)AU.play().catch(()=>toast('Audio tidak bisa diputar.'));else AU.pause()}
+async function record(){
+  if(mr){mr.stop();return}
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('Mikrofon tidak bisa dipakai. Izinkan akses mikrofon untuk aplikasi ini.');return}
+  const k=auKey,chunks=[];AU.pause();
+  mr=new MediaRecorder(stream);
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(chunks,{type:mr.mimeType||'audio/mp4'});mr=null;
+    $('arec').classList.remove('on');$('arl').textContent='Rekam';
+    try{await idb('readwrite',st=>st.put(blob,k));toast('Rekaman tersimpan.')}catch(e){toast('Rekaman tidak bisa disimpan di perangkat ini.')}
+    auKey=null;audioUI(false);
+  };
+  mr.start();$('arec').classList.add('on');$('arl').textContent='Berhenti';
+}
+async function delRec(){try{await idb('readwrite',st=>st.delete(auKey))}catch(e){}auKey=null;audioUI(false);toast('Rekaman dihapus.')}
+
 /* ---------- practice mode ---------- */
 let playing=false,el=0,t0=0,raf=0,finished=false;
 function label(){$('pl').textContent=playing?'Jeda':finished?'Ulangi praktik':(S.i>0||el>0?'Lanjutkan':'Mulai praktik')}
-function setPlay(p){playing=p;label();
+function setPlay(p){playing=p;label();if(!p)AU.pause();
   $('pic').innerHTML=p?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
   cancelAnimationFrame(raf);if(p){t0=performance.now();raf=requestAnimationFrame(tick)}}
 function togglePlay(){if(!playing&&finished){finished=false;go(0)}setPlay(!playing)}
@@ -552,6 +616,9 @@ document.addEventListener('click',e=>{
   else if(b.id==='next')go(S.i+1);
   else if(b.id==='play')togglePlay();
   else if(b.id==='replay'){move(steps[S.i].mv)}
+  else if(b.id==='aplay')toggleAudio();
+  else if(b.id==='arec')record();
+  else if(b.id==='adel')delRec();
   else if(b.id==='peek'){peeked=true;$('read').classList.remove('hide');for(const id of ['ar','lat','art'])$(id).inert=false;$('ar').tabIndex=-1;$('ar').focus()}
   else if(b.id==='qn'){S.q++;S.qa=null;quiz();snap();$('qcard').querySelector('.qq,.score').focus()}
   else if(b.id==='qr'){S.q=0;S.qs=0;S.qa=null;quiz();snap();$('qcard').querySelector('.qq').focus()}

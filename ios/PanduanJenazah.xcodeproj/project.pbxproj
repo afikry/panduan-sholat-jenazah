@@ -130,7 +130,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Copy the guide (repo root) into the app so it works offline. Single source: ../index.html etc.\nWEB=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/web\"\nrm -rf \"$WEB\" && mkdir -p \"$WEB\"\ncd \"$SRCROOT/..\"\ncp index.html \"$WEB/\"\ncp -R fonts pose icons \"$WEB/\"\n";
+			shellScript = "# Copy the guide (repo root) into the app so it works offline. Single source: ../index.html etc.\nWEB=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/web\"\nrm -rf \"$WEB\" && mkdir -p \"$WEB\"\ncd \"$SRCROOT/..\"\ncp index.html \"$WEB/\"\ncp -R fonts pose icons audio \"$WEB/\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
